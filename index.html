@@ -607,7 +607,11 @@ async function testerConnexion() {
         alert("FOOT ACADEMY connecté avec succès !");
     }
 }
-</script>const firebaseConfig = {
+</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
   apiKey: "AIzaSyCG9GIfIKCwgAhv_o2nOQlw_QUd27m8lPw",
   authDomain: "foot-academy-e42fd.firebaseapp.com",
   projectId: "foot-academy-e42fd",
@@ -616,6 +620,39 @@ async function testerConnexion() {
   appId: "1:477242705564:web:97db619d356fcfe8930f59",
   measurementId: "G-PNXC3T7YMX"
 };
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+const provider = new firebase.auth.GoogleAuthProvider();
+
+function connecterGoogle() {
+  auth.signInWithPopup(provider)
+    .then((result) => {
+      alert("Bienvenue sur FOOT ACADEMY : " + result.user.email);
+    })
+    .catch((error) => {
+      alert("Erreur de connexion : " + error.message);
+    });
+}
+<input type="email" id="email" placeholder="Adresse email" required>
+
+<input type="password" id="motdepasse" placeholder="Mot de passe" required>
+
+<button onclick="inscriptionEmail(
+  document.getElementById('email').value,
+  document.getElementById('motdepasse').value
+)">
+  Créer un compte
+</button>
+
+<button onclick="connexionEmail(
+  document.getElementById('email').value,
+  document.getElementById('motdepasse').value
+)">
+  Se connecter
+</button>
+window.connecterGoogle = connecterGoogle;
 </script>
 </body>
 </html>
