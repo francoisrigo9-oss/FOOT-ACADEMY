@@ -585,5 +585,29 @@ function render() {
 render();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL = "https://dfkrfrogxeubqfcwazhm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_U1dwVHZS6TOILEncGkI7hQ_NBndGmh_";
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function testerConnexion() {
+    const { data, error } = await supabaseClient
+        .from("clubs")
+        .select("*");
+
+    if (error) {
+        alert("Erreur : " + error.message);
+    } else {
+        alert("FOOT ACADEMY connecté avec succès !");
+    }
+}
+</script>
+
 </body>
 </html>
