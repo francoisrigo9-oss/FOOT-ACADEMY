@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Foot Academy - Gestion professionnelle des clubs, académies, joueurs, matchs et entraînements de football.">
+<title>Foot Academy | Football Management</title>
+
+<style>
+:root {
+  --green: #16a34a;
+  --dark: #101810;
+  --panel: #19231c;
+  --bg: #0b120d;
+  --white: #ffffff;
+  --gray: #a3b3a5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 35px;
+  background: var(--dark);
+  border-bottom: 1px solid #263729;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--green);
+}
+
+.logo span {
+  color: white;
+}
+
+header button {
+  background: var(--green);
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 230px;
+  background: var(--dark);
+  padding: 25px 15px;
+}
+
+.sidebar h3 {
+  color: var(--gray);
+  margin: 10px 12px 20px;
+  font-size: 13px;
+}
+
+.sidebar button {
+  width: 100%;
+  text-align: left;
+  padding: 15px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background: var(--green);
+}
+
+main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--gray);
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: var(--panel);
+  padding: 23px;
+  border-radius: 12px;
+  border: 1px solid #263729;
+}
+
+.card p {
+  color: var(--gray);
+  margin-bottom: 15px;
+}
+
+.card h2 {
+  color: var(--green);
+  font-size: 30px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.panel {
+  background: var(--panel);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  margin-bottom: 20px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 15px;
+  border-radius: 7px;
+  border: 1px solid #354538;
+  background: #101810;
+  color: white;
+}
+
+.action {
+  padding: 13px 20px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: #15803d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #354538;
+}
+
+th {
+  color: var(--green);
+}
+
+.empty {
+  color: var(--gray);
+  padding: 20px 0;
+}
+
+footer {
+  color: var(--gray);
+  text-align: center;
+  padding: 25px;
+}
+
+@media(max-width:900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sidebar {
+    width: 180px;
+  }
+
+  main {
+    padding: 20px;
+  }
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 15px;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+  }
+
+  .sidebar h3 {
+    grid-column: 1 / -1;
+  }
+
+  .sidebar button {
+    font-size: 13px;
+    padding: 12px 8px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚽ FOOT <span>ACADEMY</span></div>
+  <button onclick="showSection('clubs')">+ Nouveau club</button>
+</header>
+
+<div class="layout">
+
+<nav class="sidebar">
+  <h3>MENU PRINCIPAL</h3>
+  <button class="active" onclick="showSection('dashboard',this)">🏠 Tableau de bord</button>
+  <button onclick="showSection('clubs',this)">🏆 Clubs</button>
+  <button onclick="showSection('players',this)">👥 Joueurs</button>
+  <button onclick="showSection('matches',this)">⚽ Matchs</button>
+  <button onclick="showSection('training',this)">🏃 Entraînements</button>
+  <button onclick="showSection('calendar',this)">📅 Calendrier</button>
+  <button onclick="showSection('stats',this)">📊 Statistiques</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="section active">
+  <h1>Tableau de bord</h1>
+  <p class="subtitle">Bienvenue sur FOOT ACADEMY - Gestion du football</p>
+
+  <div class="stats">
+    <div class="card">
+      <p>Clubs enregistrés</p>
+      <h2 id="clubCount">0</h2>
+    </div>
+    <div class="card">
+      <p>Joueurs inscrits</p>
+      <h2 id="playerCount">0</h2>
+    </div>
+    <div class="card">
+      <p>Matchs programmés</p>
+      <h2 id="matchCount">0</h2>
+    </div>
+    <div class="card">
+      <p>Entraînements</p>
+      <h2 id="trainingCount">0</h2>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Bienvenue dans FOOT ACADEMY</h2>
+    <p>Gère tes clubs, joueurs, matchs et entraînements depuis un seul espace.</p>
+    <br>
+    <p>Utilise le menu pour commencer à organiser ton académie.</p>
+  </div>
+</section>
+
+<section id="clubs" class="section">
+  <h1>Gestion des clubs</h1>
+  <p class="subtitle">Enregistre et gère plusieurs clubs de football</p>
+
+  <div class="panel">
+    <h2>Ajouter un club</h2>
+    <input id="clubName" placeholder="Nom du club">
+    <input id="clubCity" placeholder="Ville ou pays">
+    <input id="clubCoach" placeholder="Nom de l'entraîneur">
+    <button class="action" onclick="addClub()">Enregistrer le club</button>
+  </div>
+
+  <div class="panel">
+    <h2>Clubs enregistrés</h2>
+    <div id="clubsList" class="empty">Aucun club enregistré.</div>
+  </div>
+</section>
+
+<section id="players" class="section">
+  <h1>Gestion des joueurs</h1>
+  <p class="subtitle">Créer les fiches individuelles des joueurs</p>
+
+  <div class="panel">
+    <h2>Ajouter un joueur</h2>
+    <input id="playerName" placeholder="Nom complet">
+    <input id="playerAge" type="number" placeholder="Âge">
+    <input id="playerNumber" type="number" placeholder="Numéro de maillot">
+
+    <select id="playerPosition">
+      <option value="">Choisir le poste</option>
+      <option>Gardien</option>
+      <option>Défenseur</option>
+      <option>Milieu</option>
+      <option>Attaquant</option>
+    </select>
+
+    <select id="playerClub">
+      <option value="">Choisir le club</option>
+    </select>
+
+    <button class="action" onclick="addPlayer()">Enregistrer le joueur</button>
+  </div>
+
+  <div class="panel">
+    <h2>Liste des joueurs</h2>
+    <div id="playersList" class="empty">Aucun joueur enregistré.</div>
+  </div>
+</section>
+
+<section id="matches" class="section">
+  <h1>Gestion des matchs</h1>
+  <p class="subtitle">Programmer les matchs et enregistrer les résultats</p>
+
+  <div class="panel">
+    <h2>Nouveau match</h2>
+    <input id="matchOpponent" placeholder="Nom de l'adversaire">
+    <input id="matchDate" type="date">
+    <input id="matchTime" type="time">
+    <select id="matchClub">
+      <option value="">Choisir le club</option>
+    </select>
+    <button class="action" onclick="addMatch()">Programmer le match</button>
+  </div>
+
+  <div class="panel">
+    <h2>Calendrier des matchs</h2>
+    <div id="matchesList" class="empty">Aucun match programmé.</div>
+  </div>
+</section>
+
+<section id="training" class="section">
+  <h1>Entraînements</h1>
+  <p class="subtitle">Organiser les séances de préparation</p>
+
+  <div class="panel">
+    <h2>Nouvel entraînement</h2>
+    <input id="trainingName" placeholder="Nom de la séance">
+    <input id="trainingDate" type="date">
+    <input id="trainingPlace" placeholder="Lieu">
+    <select id="trainingClub">
+      <option value="">Choisir le club</option>
+    </select>
+    <button class="action" onclick="addTraining()">Enregistrer la séance</button>
+  </div>
+
+  <div class="panel">
+    <h2>Séances programmées</h2>
+    <div id="trainingList" class="empty">Aucun entraînement.</div>
+  </div>
+</section>
+
+<section id="calendar" class="section">
+  <h1>Calendrier sportif</h1>
+  <p class="subtitle">Matchs et entraînements</p>
+  <div class="panel">
+    <h2>Événements programmés</h2>
+    <div id="calendarList" class="empty">Aucun événement.</div>
+  </div>
+</section>
+
+<section id="stats" class="section">
+  <h1>Statistiques</h1>
+  <p class="subtitle">Résumé de l'activité football</p>
+
+  <div class="panel">
+    <h2>Performances générales</h2>
+    <p id="statsText">Ajoute des clubs et des joueurs pour commencer.</p>
+  </div>
+</section>
+
+<footer>
+  FOOT ACADEMY © 2026 | Football Club & Academy Management
+</footer>
+
+</main>
+</div>
+
+<script>
+let clubs = JSON.parse(localStorage.getItem("fa_clubs") || "[]");
+let players = JSON.parse(localStorage.getItem("fa_players") || "[]");
+let matches = JSON.parse(localStorage.getItem("fa_matches") || "[]");
+let trainings = JSON.parse(localStorage.getItem("fa_trainings") || "[]");
+
+function saveData() {
+  localStorage.setItem("fa_clubs", JSON.stringify(clubs));
+  localStorage.setItem("fa_players", JSON.stringify(players));
+  localStorage.setItem("fa_matches", JSON.stringify(matches));
+  localStorage.setItem("fa_trainings", JSON.stringify(trainings));
+  render();
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".sidebar button").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+
+  render();
+}
+
+function addClub() {
+  let name = document.getElementById("clubName").value.trim();
+  let city = document.getElementById("clubCity").value.trim();
+  let coach = document.getElementById("clubCoach").value.trim();
+
+  if(!name) return alert("Entre le nom du club.");
+
+  clubs.push({id:Date.now(),name,city,coach});
+  saveData();
+
+  document.getElementById("clubName").value = "";
+  document.getElementById("clubCity").value = "";
+  document.getElementById("clubCoach").value = "";
+}
+
+function addPlayer() {
+  let name = document.getElementById("playerName").value.trim();
+  let age = document.getElementById("playerAge").value;
+  let number = document.getElementById("playerNumber").value;
+  let position = document.getElementById("playerPosition").value;
+  let club = document.getElementById("playerClub").value;
+
+  if(!name || !club) return alert("Entre le nom du joueur et choisis un club.");
+
+  players.push({id:Date.now(),name,age,number,position,club});
+  saveData();
+
+  document.getElementById("playerName").value = "";
+  document.getElementById("playerAge").value = "";
+  document.getElementById("playerNumber").value = "";
+}
+
+function addMatch() {
+  let opponent = document.getElementById("matchOpponent").value.trim();
+  let date = document.getElementById("matchDate").value;
+  let time = document.getElementById("matchTime").value;
+  let club = document.getElementById("matchClub").value;
+
+  if(!opponent || !date || !club) return alert("Remplis les informations du match.");
+
+  matches.push({id:Date.now(),opponent,date,time,club});
+  saveData();
+  document.getElementById("matchOpponent").value = "";
+}
+
+function addTraining() {
+  let name = document.getElementById("trainingName").value.trim();
+  let date = document.getElementById("trainingDate").value;
+  let place = document.getElementById("trainingPlace").value.trim();
+  let club = document.getElementById("trainingClub").value;
+
+  if(!name || !date || !club) return alert("Remplis les informations de la séance.");
+
+  trainings.push({id:Date.now(),name,date,place,club});
+  saveData();
+  document.getElementById("trainingName").value = "";
+}
+
+function removeItem(type,id) {
+  if(!confirm("Supprimer cet élément ?")) return;
+
+  if(type === "clubs") clubs = clubs.filter(x => x.id !== id);
+  if(type === "players") players = players.filter(x => x.id !== id);
+  if(type === "matches") matches = matches.filter(x => x.id !== id);
+  if(type === "trainings") trainings = trainings.filter(x => x.id !== id);
+
+  saveData();
+}
+
+function makeTable(headers,rows) {
+  if(!rows.length) return '<p class="empty">Aucune donnée disponible.</p>';
+
+  return `<div style="overflow-x:auto"><table>
+    <thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
+    <tbody>${rows.join("")}</tbody>
+  </table></div>`;
+}
+
+function render() {
+  document.getElementById("clubCount").textContent = clubs.length;
+  document.getElementById("playerCount").textContent = players.length;
+  document.getElementById("matchCount").textContent = matches.length;
+  document.getElementById("trainingCount").textContent = trainings.length;
+
+  document.getElementById("clubsList").innerHTML = makeTable(
+    ["Club","Ville","Entraîneur","Action"],
+    clubs.map(c=>`<tr><td>${c.name}</td><td>${c.city}</td><td>${c.coach}</td><td><button class="action" onclick="removeItem('clubs',${c.id})">Supprimer</button></td></tr>`)
+  );
+
+  ["playerClub","matchClub","trainingClub"].forEach(id=>{
+    let select = document.getElementById(id);
+    let value = select.value;
+    select.innerHTML = '<option value="">Choisir le club</option>' +
+      clubs.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+    select.value = value;
+  });
+
+  document.getElementById("playersList").innerHTML = makeTable(
+    ["Joueur","Âge","N°","Poste","Club","Action"],
+    players.map(p=>`<tr><td>${p.name}</td><td>${p.age}</td><td>${p.number}</td><td>${p.position}</td><td>${clubs.find(c=>c.id==p.club)?.name || "Club supprimé"}</td><td><button class="action" onclick="removeItem('players',${p.id})">Supprimer</button></td></tr>`)
+  );
+
+  document.getElementById("matchesList").innerHTML = makeTable(
+    ["Club","Adversaire","Date","Heure","Action"],
+    matches.map(m=>`<tr><td>${clubs.find(c=>c.id==m.club)?.name || "Club"}</td><td>${m.opponent}</td><td>${m.date}</td><td>${m.time || "-"}</td><td><button class="action" onclick="removeItem('matches',${m.id})">Supprimer</button></td></tr>`)
+  );
+
+  document.getElementById("trainingList").innerHTML = makeTable(
+    ["Club","Séance","Date","Lieu","Action"],
+    trainings.map(t=>`<tr><td>${clubs.find(c=>c.id==t.club)?.name || "Club"}</td><td>${t.name}</td><td>${t.date}</td><td>${t.place}</td><td><button class="action" onclick="removeItem('trainings',${t.id})">Supprimer</button></td></tr>`)
+  );
+
+  let events = [
+    ...matches.map(m=>({date:m.date,name:"Match : "+m.opponent,club:m.club})),
+    ...trainings.map(t=>({date:t.date,name:"Entraînement : "+t.name,club:t.club}))
+  ].sort((a,b)=>a.date.localeCompare(b.date));
+
+  document.getElementById("calendarList").innerHTML = events.length
+    ? events.map(e=>`<p style="padding:12px;border-bottom:1px solid #354538">${e.date} — ${e.name} (${clubs.find(c=>c.id==e.club)?.name || "Club"})</p>`).join("")
+    : '<p class="empty">Aucun événement.</p>';
+
+  document.getElementById("statsText").textContent =
+    `Tu gères ${clubs.length} club(s), ${players.length} joueur(s), ${matches.length} match(s) et ${trainings.length} entraînement(s).`;
+}
+
+render();
+</script>
+
+</body>
+</html>
