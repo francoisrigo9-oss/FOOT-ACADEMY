@@ -635,11 +635,16 @@ function connecterGoogle() {
       alert("Erreur de connexion : " + error.message);
     });
 }
+ auth.onAuthStateChanged(function(user) {
+  document.getElementById('loginPage').style.display = user ? 'none' : 'flex';
+}); 
   window.inscriptionEmail = inscriptionEmail;
 window.connexionEmail = connexionEmail;
 window.connecterGoogle = connecterGoogle;
 </script>
-<input type="email" id="email" placeholder="Adresse email" required>
+  <div id="loginPage" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#111;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+    
+  <input type="email" id="email" placeholder="Adresse email" required>
 
 <input type="password" id="motdepasse" placeholder="Mot de passe" required>
 
@@ -660,5 +665,6 @@ window.connecterGoogle = connecterGoogle;
 <button onclick="connecterGoogle()">
   Se connecter avec Google
 </button>
+</div>  
 </body>
 </html>
