@@ -635,6 +635,10 @@ function connecterGoogle() {
       alert("Erreur de connexion : " + error.message);
     });
 }
+  window.inscriptionEmail = inscriptionEmail;
+window.connexionEmail = connexionEmail;
+window.connecterGoogle = connecterGoogle;
+</script>
 <input type="email" id="email" placeholder="Adresse email" required>
 
 <input type="password" id="motdepasse" placeholder="Mot de passe" required>
@@ -652,7 +656,9 @@ function connecterGoogle() {
 )">
   Se connecter
 </button>
-window.connecterGoogle = connecterGoogle;
-</script>
+
+<button onclick="connecterGoogle()">
+  Se connecter avec Google
+</button>
 </body>
 </html>
