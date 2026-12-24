@@ -566,8 +566,8 @@ function render() {
   });
 
   document.getElementById("playersList").innerHTML = makeTable(
-    ["Joueur","Âge","N°","Poste","Club","Action"],
-    players.map(p=>`<tr><td>${p.name}</td><td>${p.age}</td><td>${p.number}</td><td>${p.position}</td><td>${clubs.find(c=>c.id==p.club)?.name || "Club supprimé"}</td><td><button class="action" onclick="removeItem('players',${p.id})">Supprimer</button></td></tr>`)
+    ["Joueur","Âge","N°","Poste","Club","category",Action"],
+    players.map(p=>`<tr><td>${p.name}</td><td>${p.age}</td><td>${p.number}</td><td>${p.position}</td><td>${clubs.find(c=>c.id==p.club)?.name || "Club supprimé"}</td><td>${p.category || ""}</td><td><button class="action" onclick="removeItem('players',${p.id})">Supprimer</button></td></tr>`)
   );
 
   document.getElementById("matchesList").innerHTML = makeTable(
