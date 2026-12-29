@@ -260,6 +260,7 @@ footer {
     padding: 9px;
   }
 }
+body:not(.admin) .admin-only{display:none !important;}
 </style>
 </head>
 
@@ -267,7 +268,7 @@ footer {
 
 <header>
   <div class="logo">⚽ FOOT <span>ACADEMY</span></div>
-  <button onclick="showSection('clubs')">+ Nouveau club</button>
+  
 </header>
 
 <div class="layout">
@@ -275,7 +276,7 @@ footer {
 <nav class="sidebar">
   <h3>MENU PRINCIPAL</h3>
   <button class="active" onclick="showSection('dashboard',this)">🏠 Tableau de bord</button>
-  <button onclick="showSection('clubs',this)">🏆 Clubs</button>
+ 
   <button onclick="showSection('players',this)">👥 Joueurs</button>
   <button onclick="showSection('matches',this)">⚽ Matchs</button>
   <button onclick="showSection('training',this)">🏃 Entraînements</button>
@@ -359,9 +360,7 @@ footer {
   <option>Senior</option>
 </select>
 
-    <select id="playerClub">
-      <option value="">Choisir le club</option>
-    </select>
+   
 
     <button class="action" onclick="addPlayer()">Enregistrer le joueur</button>
   </div>
@@ -380,10 +379,11 @@ footer {
     <h2>Nouveau match</h2>
     <input id="matchOpponent" placeholder="Nom de l'adversaire">
     <input id="matchDate" type="date">
-    <input id="matchTime" type="time">
-    <select id="matchClub">
-      <option value="">Choisir le club</option>
-    </select>
+    <select id="matchCategory">
+  <option value="">Choisir la catégorie</option>
+  <option>U13</option><option>U15</option><option>U17</option>
+  <option>U20</option><option>Senior</option>
+</select>
     <button class="action" onclick="addMatch()">Programmer le match</button>
   </div>
 
@@ -402,9 +402,11 @@ footer {
     <input id="trainingName" placeholder="Nom de la séance">
     <input id="trainingDate" type="date">
     <input id="trainingPlace" placeholder="Lieu">
-    <select id="trainingClub">
-      <option value="">Choisir le club</option>
-    </select>
+    <select id="trainingCategory">
+  <option value="">Choisir la catégorie</option>
+  <option>U13</option><option>U15</option><option>U17</option>
+  <option>U20</option><option>Senior</option>
+</select>
     <button class="action" onclick="addTraining()">Enregistrer la séance</button>
   </div>
 
@@ -484,19 +486,19 @@ function addPlayer() {
   let age = document.getElementById("playerAge").value;
   let number = document.getElementById("playerNumber").value;
   let position = document.getElementById("playerPosition").value;
-  let club = document.getElementById("playerClub").value;
+ 
   let category = document.getElementById("playerCategory").value;
 
-  if(!name || !club) return alert("Entre le nom du joueur et choisis un club.");
+  if(!name) return alert("Entre le nom du joueur.");
 
-  players.push({id:Date.now(),name,age,number,position,club,category});
+  players.push({id:Date.now(),name,age,number,position,category});
   saveData();
 
   document.getElementById("playerName").value = "";
   document.getElementById("playerAge").value = "";
   document.getElementById("playerNumber").value = "";
   document.getElementById("playerPosition").value = "";
-document.getElementById("playerClub").value = "";
+
 document.getElementById("playerCategory").value = "";
 }
 
@@ -504,11 +506,11 @@ function addMatch() {
   let opponent = document.getElementById("matchOpponent").value.trim();
   let date = document.getElementById("matchDate").value;
   let time = document.getElementById("matchTime").value;
-  let club = document.getElementById("matchClub").value;
+  let category = document.getElementById("matchCategory").value;
 
-  if(!opponent || !date || !club) return alert("Remplis les informations du match.");
+  if(!opponent || !date || !category) return alert("Remplis les informations du match.");
 
-  matches.push({id:Date.now(),opponent,date,time,club});
+  matches.push({id:Date.now(),opponent,date,time,category});
   saveData();
   document.getElementById("matchOpponent").value = "";
 }
@@ -517,11 +519,9 @@ function addTraining() {
   let name = document.getElementById("trainingName").value.trim();
   let date = document.getElementById("trainingDate").value;
   let place = document.getElementById("trainingPlace").value.trim();
-  let club = document.getElementById("trainingClub").value;
-
-  if(!name || !date || !club) return alert("Remplis les informations de la séance.");
-
-  trainings.push({id:Date.now(),name,date,place,club});
+  let category = document.getElementById("trainingCategory").value;
+  if(!name || !date || !category) return alert("Remplis les informations de la séance.");
+  trainings.push({id:Date.now(),name,date,place,category});
   saveData();
   document.getElementById("trainingName").value = "";
 }
@@ -557,40 +557,31 @@ function render() {
     clubs.map(c=>`<tr><td>${c.name}</td><td>${c.city}</td><td>${c.coach}</td><td><button class="action" onclick="removeItem('clubs',${c.id})">Supprimer</button></td></tr>`)
   );
 
-  ["playerClub","matchClub","trainingClub"].forEach(id=>{
-    let select = document.getElementById(id);
-    let value = select.value;
-    select.innerHTML = '<option value="">Choisir le club</option>' +
-      clubs.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
-    select.value = value;
-  });
-
+ 
   document.getElementById("playersList").innerHTML = makeTable(
-    ["Joueur","Age","Numero","Poste","Club","Category","Action"],
-    players.map(p=>`<tr><td>${p.name}</td><td>${p.age}</td><td>${p.number}</td><td>${p.position}</td><td>${clubs.find(c=>c.id==p.club)?.name || "Club supprimé"}</td><td>${p.category || ""}</td><td><button class="action" onclick="removeItem('players',${p.id})">Supprimer</button></td></tr>`)
-  );
-
+    ["Joueur","Age","Numero","Poste","Category","Action"],
+   players.map(p=>`<tr><td>${p.name}</td><td>${p.age}</td><td>${p.number}</td><td>${p.position}</td><td>${p.category || ""}</td><td><button class="danger admin-only" onclick="deletePlayer(${p.id})">Supprimer</button></td></tr>`).join(""));
   document.getElementById("matchesList").innerHTML = makeTable(
-    ["Club","Adversaire","Date","Heure","Action"],
-    matches.map(m=>`<tr><td>${clubs.find(c=>c.id==m.club)?.name || "Club"}</td><td>${m.opponent}</td><td>${m.date}</td><td>${m.time || "-"}</td><td><button class="action" onclick="removeItem('matches',${m.id})">Supprimer</button></td></tr>`)
+    ["Category","Adversaire","Date","Heure","Action"],
+    matches.map(m=>`<tr><td>${m.category || ""}</td><td>${m.opponent}</td><td>${m.date}</td><td>${m.time}</td><td><button class="danger admin-only" onclick="deleteMatch(${m.id})">Supprimer</button></td></tr>`).join(""));
   );
 
   document.getElementById("trainingList").innerHTML = makeTable(
-    ["Club","Séance","Date","Lieu","Action"],
-    trainings.map(t=>`<tr><td>${clubs.find(c=>c.id==t.club)?.name || "Club"}</td><td>${t.name}</td><td>${t.date}</td><td>${t.place}</td><td><button class="action" onclick="removeItem('trainings',${t.id})">Supprimer</button></td></tr>`)
+    ["Category","Séance","Date","Lieu","Action"],
+    trainings.map(t=>`<tr><td>${t.category || ""}</td><td>${t.name}</td><td>${t.date}</td><td>${t.place}</td><td><button class="action admin-only" onclick="removeItem('trainings',${t.id})">Supprimer</button></td></tr>`).join(""));
   );
 
   let events = [
-    ...matches.map(m=>({date:m.date,name:"Match : "+m.opponent,club:m.club})),
-    ...trainings.map(t=>({date:t.date,name:"Entraînement : "+t.name,club:t.club}))
+    ...matches.map(m=>({date:m.date,name:"Match "+(m.category||"")+" : "+m.opponent})),
+    ...trainings.map(t=>({date:t.date,name:"Entraînement "+(t.category||"")+" : "+t.name}))
   ].sort((a,b)=>a.date.localeCompare(b.date));
 
-  document.getElementById("calendarList").innerHTML = events.length
-    ? events.map(e=>`<p style="padding:12px;border-bottom:1px solid #354538">${e.date} — ${e.name} (${clubs.find(c=>c.id==e.club)?.name || "Club"})</p>`).join("")
-    : '<p class="empty">Aucun événement.</p>';
+ document.getElementById("calendarList").innerHTML = events.length
+  ? events.map(e=>`<p style="padding:12px;border-bottom:1px solid #354538">${e.date} - ${e.name}</p>`).join("")
+  : '<p class="empty">Aucun événement.</p>';
 
-  document.getElementById("statsText").textContent =
-    `Tu gères ${clubs.length} club(s), ${players.length} joueur(s), ${matches.length} match(s) et ${trainings.length} entraînement(s).`;
+document.getElementById("statsText").textContent =
+  `Tu gères ${players.length} joueur(s), ${matches.length} match(s) et ${trainings.length} entraînement(s).`;
 }
 
 render();
