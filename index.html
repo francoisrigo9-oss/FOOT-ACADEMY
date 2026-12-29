@@ -651,6 +651,8 @@ function connecterGoogle() {
 }
 window.deconnecter = deconnecter; 
   auth.onAuthStateChanged(function(user) {
+    window.isAdmin = user && user.email === "francoisrigo9@gmail.com";
+document.body.classList.toggle("admin", !!window.isAdmin);
      document.getElementById('loginPage').style.display = user ? 'none' : 'flex';
 }); 
   window.inscriptionEmail = inscriptionEmail;
