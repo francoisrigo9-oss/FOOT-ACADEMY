@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Foot Academy - Gestion professionnelle des clubs, académies, joueurs, matchs et entraînements de football.">
+<meta name="description" content="Foot Academy - Gestion professionnelle des joueurs, matchs et entraînements de football.">
 <title>Foot Academy | Football Management</title>
 
 <style>
@@ -291,10 +291,10 @@ body:not(.admin) .admin-only{display:none !important;}
   <p class="subtitle">Bienvenue sur FOOT ACADEMY - Gestion du football</p>
 
   <div class="stats">
-    <div class="card">
-      <p>Clubs enregistrés</p>
-      <h2 id="clubCount">0</h2>
-    </div>
+   <div class="card">
+  <p>Catégories</p>
+  <h2>5</h2>
+</div>
     <div class="card">
       <p>Joueurs inscrits</p>
       <h2 id="playerCount">0</h2>
@@ -311,29 +311,16 @@ body:not(.admin) .admin-only{display:none !important;}
 
   <div class="panel">
     <h2>Bienvenue dans FOOT ACADEMY</h2>
-    <p>Gère tes clubs, joueurs, matchs et entraînements depuis un seul espace.</p>
+    <div class="card">
+  <p>Catégories</p>
+  <h2>5</h2>
+</div>
     <br>
     <p>Utilise le menu pour commencer à organiser ton académie.</p>
   </div>
 </section>
 
-<section id="clubs" class="section">
-  <h1>Gestion des clubs</h1>
-  <p class="subtitle">Enregistre et gère plusieurs clubs de football</p>
 
-  <div class="panel">
-    <h2>Ajouter un club</h2>
-    <input id="clubName" placeholder="Nom du club">
-    <input id="clubCity" placeholder="Ville ou pays">
-    <input id="clubCoach" placeholder="Nom de l'entraîneur">
-    <button class="action" onclick="addClub()">Enregistrer le club</button>
-  </div>
-
-  <div class="panel">
-    <h2>Clubs enregistrés</h2>
-    <div id="clubsList" class="empty">Aucun club enregistré.</div>
-  </div>
-</section>
 
 <section id="players" class="section">
   <h1>Gestion des joueurs</h1>
@@ -431,28 +418,28 @@ body:not(.admin) .admin-only{display:none !important;}
 
   <div class="panel">
     <h2>Performances générales</h2>
-    <p id="statsText">Ajoute des clubs et des joueurs pour commencer.</p>
+    <p id="statsText">Ajoute des joueurs pour commencer.</p>
   </div>
 </section>
 
 <footer>
-  FOOT ACADEMY © 2026 | Football Club & Academy Management
+  FOOT ACADEMY © 2026 | Football Academy Management
 </footer>
 
 </main>
 </div>
 
 <script>
-let clubs = JSON.parse(localStorage.getItem("fa_clubs") || "[]");
+
 let players = JSON.parse(localStorage.getItem("fa_players") || "[]");
 let matches = JSON.parse(localStorage.getItem("fa_matches") || "[]");
 let trainings = JSON.parse(localStorage.getItem("fa_trainings") || "[]");
 
 function saveData() {
-  localStorage.setItem("fa_clubs", JSON.stringify(clubs));
+  
   localStorage.setItem("fa_players", JSON.stringify(players));
   localStorage.setItem("fa_matches", JSON.stringify(matches));
-  localStorage.setItem("fa_trainings", JSON.stringify(trainings));
+  <p id="statsText">Ajoute des joueurs pour commencer.</p>
   render();
 }
 
@@ -466,20 +453,7 @@ function showSection(id, btn) {
   render();
 }
 
-function addClub() {
-  let name = document.getElementById("clubName").value.trim();
-  let city = document.getElementById("clubCity").value.trim();
-  let coach = document.getElementById("clubCoach").value.trim();
 
-  if(!name) return alert("Entre le nom du club.");
-
-  clubs.push({id:Date.now(),name,city,coach});
-  saveData();
-
-  document.getElementById("clubName").value = "";
-  document.getElementById("clubCity").value = "";
-  document.getElementById("clubCoach").value = "";
-}
 
 function addPlayer() {
   let name = document.getElementById("playerName").value.trim();
@@ -529,7 +503,7 @@ function addTraining() {
 function removeItem(type,id) {
   if(!confirm("Supprimer cet élément ?")) return;
 
-  if(type === "clubs") clubs = clubs.filter(x => x.id !== id);
+  
   if(type === "players") players = players.filter(x => x.id !== id);
   if(type === "matches") matches = matches.filter(x => x.id !== id);
   if(type === "trainings") trainings = trainings.filter(x => x.id !== id);
@@ -547,16 +521,12 @@ function makeTable(headers,rows) {
 }
 
 function render() {
-  document.getElementById("clubCount").textContent = clubs.length;
+ 
   document.getElementById("playerCount").textContent = players.length;
   document.getElementById("matchCount").textContent = matches.length;
   document.getElementById("trainingCount").textContent = trainings.length;
 
-  document.getElementById("clubsList").innerHTML = makeTable(
-    ["Club","Ville","Entraîneur","Action"],
-    clubs.map(c=>`<tr><td>${c.name}</td><td>${c.city}</td><td>${c.coach}</td><td><button class="action" onclick="removeItem('clubs',${c.id})">Supprimer</button></td></tr>`)
-  );
-
+  
  
   document.getElementById("playersList").innerHTML = makeTable(
     ["Joueur","Age","Numero","Poste","Category","Action"],
@@ -600,7 +570,7 @@ const supabaseClient = window.supabase.createClient(
 
 async function testerConnexion() {
     const { data, error } = await supabaseClient
-        .from("clubs")
+        .from("joueurs")
         .select("*");
 
     if (error) {
