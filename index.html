@@ -533,11 +533,12 @@ function render() {
   document.getElementById("matchesList").innerHTML = makeTable(
     ["Category","Adversaire","Date","Heure","Action"],
     matches.map(m=>`<tr><td>${m.category || ""}</td><td>${m.opponent}</td><td>${m.date}</td><td>${m.time}</td><td><button class="danger admin-only" onclick="deleteMatch(${m.id})">Supprimer</button></td></tr>`).join(""));
-  );
-
+ );
+matches.map(m=>`<tr><td>${m.category || ""}</td><td>${m.opponent}</td><td>${m.date}</td><td>${m.time || ""}</td><td><button class="danger admin-only" onclick="removeItem('matches',${m.id})">Supprimer</button></td></tr>`).join(""));
   document.getElementById("trainingList").innerHTML = makeTable(
     ["Category","Séance","Date","Lieu","Action"],
-    trainings.map(t=>`<tr><td>${t.category || ""}</td><td>${t.name}</td><td>${t.date}</td><td>${t.place}</td><td><button class="action admin-only" onclick="removeItem('trainings',${t.id})">Supprimer</button></td></tr>`).join(""));
+   
+   trainings.map(t=>`<tr><td>${t.category || ""}</td><td>${t.name}</td><td>${t.date}</td><td>${t.place}</td><td><button class="action admin-only" onclick="removeItem('trainings',${t.id})">Supprimer</button></td></tr>`).join(""));
   );
 
   let events = [
@@ -594,16 +595,25 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
-
 const provider = new firebase.auth.GoogleAuthProvider();
 
-function connecterGoogle() {
-  auth.signInWithPopup(provider)
-    .then((result) => {
-      alert("Bienvenue sur FOOT ACADEMY : " + result.user.email);
+function inscriptionEmail(email, motdepasse) {
+  auth.createUserWithEmailAndPassword(email, motdepasse)
+    .then(result => {
+      alert("Compte créé : " + result.user.email);
     })
-    .catch((error) => {
-      alert("Erreur de connexion : " + error.message);
+    .catch(error => {
+      alert("Erreur : " + error.message);
+    });
+}
+
+function connexionEmail(email, motdepasse) {
+  auth.signInWithEmailAndPassword(email, motdepasse)
+    .then(result => {
+      alert("Bienvenue : " + result.user.email);
+    })
+    .catch(error => {
+      alert("Erreur : " + error.message);
     });
 }
  function deconnecter() {
