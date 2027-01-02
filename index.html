@@ -442,12 +442,33 @@ function saveData() {
   localStorage.setItem("fa_trainings", JSON.stringify(trainings));
 }
 
-function showSection(id, btn) {
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+window.showSection = function(id, btn) {
 
-  document.querySelectorAll(".sidebar button").forEach(b => b.classList.remove("active"));
-  if(btn) btn.classList.add("active");
+  const section = document.getElementById(id);
+
+  if (!section) {
+    console.error("Section introuvable :", id);
+    return;
+  }
+
+  document.querySelectorAll(".section").forEach(function(s) {
+    s.classList.remove("active");
+  });
+
+  section.classList.add("active");
+
+  document.querySelectorAll(".sidebar button").forEach(function(b) {
+    b.classList.remove("active");
+  });
+
+  if (btn) {
+    btn.classList.add("active");
+  }
+
+  if (typeof render === "function") {
+    render();
+  }
+};
 
   render();
 }
